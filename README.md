@@ -2,7 +2,12 @@
 
 Code for our CBIO7102 project: **Meal timing and liver fat, a defining feature of MASLD: comparing clock time and meal-to-sleep interval.**
 
-Adinath Madhavrao Dukre and Mohiraa Shafreen
+## Authors
+
+| Name | Student ID | GitHub |
+|---|---|---|
+| Adinath Madhavrao Dukre | 200010261 | [@adinathdukre](https://github.com/adinathdukre) |
+| Mohiraa Shafreen | 200010191 | [@mo-hi-raa](https://github.com/mo-hi-raa) |
 
 ## The question
 
