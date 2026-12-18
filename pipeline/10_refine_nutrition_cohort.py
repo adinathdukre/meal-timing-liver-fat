@@ -4,7 +4,7 @@
 # What   : Check nutrient completeness and macronutrient energy ratios at the night level.
 # Input  : paired_nights.parquet, primary_cohort.parquet
 # Output : printed only
-# Run    : cd pipeline && python 10_refine_nutrition_cohort.py
+# Run    : python 10_refine_nutrition_cohort.py   (from the audit_20260918 folder; see README "How to run")
 # Data   : runs only inside the HPP research environment; no data is stored in this repository.
 # ===== END HEADER =====
 from pathlib import Path

@@ -5,7 +5,7 @@
 #          to confirm both give the same onset.
 # Input  : sleep.parquet, event_resolver.json
 # Output : printed comparison only
-# Run    : cd pipeline && python 05_validate_onset.py
+# Run    : python 05_validate_onset.py   (from the audit_20260918 folder; see README "How to run")
 # Data   : runs only inside the HPP research environment; no data is stored in this repository.
 # ===== END HEADER =====
 from pathlib import Path

@@ -5,7 +5,7 @@
 #          available packages.
 # Input  : primary_cohort.parquet
 # Output : printed only
-# Run    : cd pipeline && python 09_feasibility_diagnostics.py
+# Run    : python 09_feasibility_diagnostics.py   (from the audit_20260918 folder; see README "How to run")
 # Data   : runs only inside the HPP research environment; no data is stored in this repository.
 # ===== END HEADER =====
 from pathlib import Path

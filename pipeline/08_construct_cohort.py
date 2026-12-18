@@ -10,7 +10,7 @@
 #          body_composition, lifestyle_and_environment, sociodemographics
 # Output : paired_nights.parquet (8,919 nights / 4,136 people), participant_cohort_all_nights.parquet,
 #          primary_cohort.parquet, cohort_flow.json, protocol_before_models.json
-# Run    : cd pipeline && python 08_construct_cohort.py
+# Run    : python 08_construct_cohort.py   (from the audit_20260918 folder; see README "How to run")
 # Data   : runs only inside the HPP research environment; no data is stored in this repository.
 # ===== END HEADER =====
 from pathlib import Path

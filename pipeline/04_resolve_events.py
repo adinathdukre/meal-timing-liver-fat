@@ -5,7 +5,7 @@
 #          save the path prefix so later scripts can open them.
 # Input  : hpp_datasets/sleep/sleep.parquet and the sleep event files
 # Output : event_resolver.json
-# Run    : cd pipeline && python 04_resolve_events.py
+# Run    : python 04_resolve_events.py   (from the audit_20260918 folder; see README "How to run")
 # Data   : runs only inside the HPP research environment; no data is stored in this repository.
 # ===== END HEADER =====
 from pathlib import Path

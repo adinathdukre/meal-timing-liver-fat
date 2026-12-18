@@ -6,7 +6,7 @@
 # Input  : hpp_datasets/{diet_logging,sleep,liver_ultrasound}/*.parquet; schema.json from an earlier
 #          schema dump (not included)
 # Output : raw_overlap.json (refuses to overwrite)
-# Run    : cd pipeline && python 02_raw_overlap.py
+# Run    : python 02_raw_overlap.py   (from the audit_20260918 folder; see README "How to run")
 # Data   : runs only inside the HPP research environment; no data is stored in this repository.
 # ===== END HEADER =====
 from pathlib import Path

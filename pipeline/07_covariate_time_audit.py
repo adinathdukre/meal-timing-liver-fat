@@ -5,7 +5,7 @@
 #          activity, shift work) and check the diet timestamps and energy values.
 # Input  : hpp_datasets/* covariate tables, diet_logging_events.parquet
 # Output : covariate_schema.json, printed checks
-# Run    : cd pipeline && python 07_covariate_time_audit.py
+# Run    : python 07_covariate_time_audit.py   (from the audit_20260918 folder; see README "How to run")
 # Data   : runs only inside the HPP research environment; no data is stored in this repository.
 # ===== END HEADER =====
 from pathlib import Path

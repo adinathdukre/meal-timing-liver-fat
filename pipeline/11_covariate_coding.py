@@ -5,7 +5,7 @@
 #          coded.
 # Input  : HPP metadata .csv files
 # Output : printed only
-# Run    : cd pipeline && python 11_covariate_coding.py
+# Run    : python 11_covariate_coding.py   (from the audit_20260918 folder; see README "How to run")
 # Data   : runs only inside the HPP research environment; no data is stored in this repository.
 # ===== END HEADER =====
 from pathlib import Path

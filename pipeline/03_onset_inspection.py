@@ -5,7 +5,7 @@
 #          present, and what the event files look like.
 # Input  : hpp_datasets/sleep/sleep.parquet
 # Output : event_schema.json, printed summaries
-# Run    : cd pipeline && python 03_onset_inspection.py
+# Run    : python 03_onset_inspection.py   (from the audit_20260918 folder; see README "How to run")
 # Data   : runs only inside the HPP research environment; no data is stored in this repository.
 # ===== END HEADER =====
 from pathlib import Path

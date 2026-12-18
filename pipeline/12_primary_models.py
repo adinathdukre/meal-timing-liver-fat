@@ -9,7 +9,7 @@
 #          spline).
 # Input  : paired_nights.parquet, participant_cohort_all_nights.parquet
 # Output : model_results.json, model_protocol.json, model_complete_cases.parquet (stay on the VM)
-# Run    : cd pipeline && python 12_primary_models.py
+# Run    : python 12_primary_models.py   (from the audit_20260918 folder; see README "How to run")
 # Data   : runs only inside the HPP research environment; no data is stored in this repository.
 # ===== END HEADER =====
 from pathlib import Path

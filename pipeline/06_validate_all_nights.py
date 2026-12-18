@@ -5,7 +5,7 @@
 #          onset (within 30 s), check device warnings, and save one validated row per night.
 # Input  : sleep.parquet, sleep event files, event_resolver.json
 # Output : sleep_onset_validation.parquet (night level), onset_validation_summary.json
-# Run    : cd pipeline && python 06_validate_all_nights.py
+# Run    : python 06_validate_all_nights.py   (from the audit_20260918 folder; see README "How to run")
 # Data   : runs only inside the HPP research environment; no data is stored in this repository.
 # ===== END HEADER =====
 from pathlib import Path

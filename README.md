@@ -79,7 +79,7 @@ flowchart LR
 
 Run everything **inside the HPP research VM**.
 
-- Python 3 with `numpy`, `pandas`, `pyarrow`, `scipy` (`pip install -r requirements.txt`). We used the VM's conda environment.
+- Python 3 with `numpy`, `pandas`, `pyarrow`, `scipy` (`pip install -r requirements.txt`). We used the VM's conda environment; exact package versions were not recorded in this repository.
 - `statsmodels` is not needed. Regression is ordinary least squares in numpy with HC3 standard errors (`ols()` in `pipeline/12_primary_models.py`).
 - The scripts use these fixed paths. Change `root`, `out` (and `A` in `s0.py`) at the top of each script if yours differ:
 
@@ -94,25 +94,29 @@ Run everything **inside the HPP research VM**.
 ```bash
 git clone https://github.com/adinathdukre/meal-timing-liver-fat.git
 cd meal-timing-liver-fat
+python tools/verify_checksums.py   # optional: confirm the code matches the VM originals
 
-# Step 1-4: cohort and main models (required scripts only)
-cd pipeline
+# Step 1-4: cohort and main models (required scripts only).
+# Put the pipeline scripts in the pipeline output folder, as on the VM:
+# s0.py in step 5 reads 12_primary_models.py from this folder.
+AUDIT=/home/ec2-user/studies/meal-timing-liver-fat/audit_20260918
+mkdir -p $AUDIT && cp pipeline/*.py $AUDIT
+cd $AUDIT
 python 04_resolve_events.py        # -> event_resolver.json
 python 06_validate_all_nights.py   # -> sleep_onset_validation.parquet
 python 08_construct_cohort.py      # -> paired_nights.parquet, participant_cohort_all_nights.parquet, cohort_flow.json
 python 12_primary_models.py        # -> model_results.json
-cd ..
 
-# Step 5: final-presentation analyses, run from their output folder
+# Step 5: final-presentation analyses, run from their own output folder
 OUT=/home/ec2-user/studies/meal-timing-liver-fat/final_analyses_20261128
-mkdir -p $OUT && cp final_analyses/*.py $OUT && cd $OUT
+mkdir -p $OUT && cp /path/to/meal-timing-liver-fat/final_analyses/*.py $OUT && cd $OUT
 python s0.py   # -> 12_rerun.py, common_head.py
-python fa.py   # -> final_estimates.csv, final_results.json
+python fa.py   # -> final_estimates.csv, final_results.json  (A5 bootstrap takes a while)
 python fb.py   # -> followup_estimates.csv
 python fc.py   # -> contrast_estimates.csv, cohort_description.csv
 ```
 
-The optional scripts (02, 03, 05, 07, 09, 10, 11) are exploration and checks. They are not needed for the results. Some scripts refuse to overwrite earlier outputs, so use a clean output folder for a fresh run.
+The optional scripts (02, 03, 05, 07, 09, 10, 11) are exploration and checks. They are not needed for the results. `02_raw_overlap.py` also reads a `schema.json` written by an earlier schema-listing step that is not included here. Some scripts refuse to overwrite earlier outputs, so use a clean output folder for a fresh run.
 
 ## Which script gives which result
 
