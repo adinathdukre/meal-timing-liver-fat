@@ -1,0 +1,9 @@
+# Never commit HPP data or anything derived from it
+*.parquet
+*.csv
+*.json
+*.txt
+!requirements.txt
+*.png
+*.hex
+__pycache__/
