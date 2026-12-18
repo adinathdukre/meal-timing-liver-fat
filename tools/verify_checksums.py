@@ -1,8 +1,8 @@
-"""Check that every script in this repository is byte-for-byte the code that was run on the HPP VM.
+"""Check that every script in this repository is the version used for the reported results.
 
 The only change made for GitHub is a comment header at the top of each script, between the
 '# ===== HEADER' and '# ===== END HEADER =====' lines. This tool removes that header and
-compares the MD5 of the rest with the MD5 of the original file on the VM.
+compares the MD5 of the rest with the stored MD5 of that version.
 
 Run from the repository root:  python tools/verify_checksums.py
 """
@@ -45,7 +45,7 @@ def main():
         status = 'OK' if got == md5 else 'DIFFERENT'
         ok &= got == md5
         print(f'{status:9s} {name}')
-    print('All scripts match the VM originals.' if ok else 'Some scripts differ from the VM originals.')
+    print('All scripts match the versions used for the results.' if ok else 'Some scripts differ from the versions used for the results.')
 
 
 if __name__ == '__main__':

@@ -59,7 +59,7 @@ meal-timing-liver-fat/
 │   ├── fb.py                        which lifestyle factor moves the clock estimate; missing alcohol
 │   └── fc.py                        "later meal, same bedtime" contrast; cohort description
 ├── tools/
-│   └── verify_checksums.py    proves each script is the exact code run on the VM
+│   └── verify_checksums.py    checks the scripts match the versions used for the reported results
 └── docs/figures/              figures from the final presentation (aggregate only)
 ```
 
@@ -103,7 +103,7 @@ Run everything **inside the HPP research VM**.
 ```bash
 git clone https://github.com/adinathdukre/meal-timing-liver-fat.git
 cd meal-timing-liver-fat
-python tools/verify_checksums.py   # optional: confirm the code matches the VM originals
+python tools/verify_checksums.py   # optional: check the scripts match the versions used for the results
 
 # Step 1-4: cohort and main models (required scripts only).
 # Put the pipeline scripts in the pipeline output folder, as on the VM:
@@ -182,7 +182,7 @@ The scripts need the Human Phenotype Project (HPP) data. We cannot share it. App
 
 ```bash
 pip install -r requirements.txt      # numpy, pandas, pyarrow, scipy
-python tools/verify_checksums.py     # should print: All scripts match the VM originals.
+python tools/verify_checksums.py     # should print: All scripts match the versions used for the results.
 ```
 
 We ran Python 3 in the HPP VM conda environment. Package versions were not pinned in this repository; the VM run saved them in `audit_20260918/software_versions.json`. The models are written in numpy, so results should not depend on the exact versions. Random steps use fixed seeds (bootstrap seed `20261128` in `fa.py`), so reruns give the same numbers.
@@ -243,10 +243,12 @@ If your numbers differ, first check that you used the baseline visit only, the s
 
 These are research scripts written to run once on the HPP VM, so they are compact (several statements per line, short names). We kept them exactly as they were run, so that the code here is the code that produced the reported numbers. For GitHub we only added the comment header at the top of each script. Nothing else changed.
 
-Because HPP does not allow copying files out of the VM, the scripts were copied by hand and checked against the MD5 checksum of each original file on the VM. To confirm this yourself:
+The scripts were written and run inside the HPP research environment. This repository holds a copy of the code only, with no data. To reproduce the results, copy the scripts into your own HPP workspace and run them there (see [How to run](#how-to-run)).
+
+To check that the scripts match the versions used for the reported results:
 
 ```bash
 python tools/verify_checksums.py
 ```
 
-It removes the added header from each script and checks that the rest matches the original checksum.
+It sets aside the comment header at the top of each script and compares the rest with a stored checksum.
