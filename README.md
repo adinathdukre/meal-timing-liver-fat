@@ -39,7 +39,7 @@ This repository contains **code only**. The HPP data can only be used inside the
 
 ```
 meal-timing-liver-fat/
-├── README.md                  this guide
+├── README.md                  this guide (see "Reproducibility" for the full checklist)
 ├── requirements.txt           Python packages
 ├── pipeline/                  cohort building and main models (Sep 2026)
 │   ├── 02_raw_overlap.py            exploration
@@ -161,6 +161,83 @@ The figures below are from our final presentation and show aggregate results onl
 **Figure 4. Correction for having only 2 to 3 nights per person.**
 
 ![Few-nights correction](docs/figures/few_nights_correction.png)
+
+## Reproducibility
+
+This section is a checklist for anyone who wants to reproduce all reported results from scratch.
+
+### 1. Get data access
+
+The scripts need the Human Phenotype Project (HPP) data. We cannot share it. Apply for access through the HPP data-access process (Pheno.AI / Weizmann Institute). Once approved, you work inside the HPP research environment, where the datasets are mounted at `/home/ec2-user/studies/hpp_datasets/`. The analysis uses the **baseline visit** (`research_stage == '00_00_visit'`) of these datasets:
+
+| Dataset | Used for |
+|---|---|
+| `sleep` (WatchPAT summary table and per-night event files) | sleep onset S, sleep hours, AHI |
+| `diet_logging` (`diet_logging_events.parquet`) | last meal time M, energy and nutrients |
+| `liver_ultrasound` | liver attenuation (outcome) |
+| `events`, `anthropometrics`, `body_composition` | age, sex, BMI, VAT |
+| `lifestyle_and_environment`, `sociodemographics` | alcohol, chronotype, smoking, activity, shift work |
+
+### 2. Set up the environment
+
+```bash
+pip install -r requirements.txt      # numpy, pandas, pyarrow, scipy
+python tools/verify_checksums.py     # should print: All scripts match the VM originals.
+```
+
+We ran Python 3 in the HPP VM conda environment. Package versions were not pinned in this repository; the VM run saved them in `audit_20260918/software_versions.json`. The models are written in numpy, so results should not depend on the exact versions. Random steps use fixed seeds (bootstrap seed `20261128` in `fa.py`), so reruns give the same numbers.
+
+### 3. Run the steps in order
+
+Follow **How to run** above. Each step needs the output of the one before it:
+
+| Step | Script | Needs | Creates |
+|---|---|---|---|
+| 1 | `04_resolve_events.py` | HPP sleep data | `event_resolver.json` |
+| 2 | `06_validate_all_nights.py` | step 1 | `sleep_onset_validation.parquet` |
+| 3 | `08_construct_cohort.py` | step 2 + diet, liver, covariates | `paired_nights.parquet`, `participant_cohort_all_nights.parquet`, `cohort_flow.json` |
+| 4 | `12_primary_models.py` | step 3 | `model_results.json` |
+| 5 | `s0.py` | `12_primary_models.py` in the audit folder | `12_rerun.py`, `common_head.py` |
+| 6 | `fa.py`, `fb.py`, `fc.py` (any order) | step 5 + step 3 files | `final_estimates.csv`, `final_results.json`, `followup_estimates.csv`, `contrast_estimates.csv`, `cohort_description.csv` |
+
+Use empty output folders. Some scripts stop instead of overwriting old files.
+
+### 4. Check that you get the same numbers
+
+Liver attenuation difference per 1 hour, with 95% confidence intervals.
+
+**Cohort (step 3, `cohort_flow.json`; step 4, `model_results.json`)**
+
+| Check | Expected |
+|---|---|
+| Baseline sleep nights | 16,372 |
+| Verified onset, no device warnings | 14,991 |
+| With valid liver scan, within 0–14 days | 12,555 → 11,776 |
+| Paired nights / people (`paired_nights`, `paired_people`) | 8,919 / 4,136 |
+| People with ≥ 2 nutrient-complete nights (`nutrition_2night_people`) | 2,471 |
+| Analysis set (`core_complete_people`) | 2,011 |
+| Median-split groups early-long / early-short / late-long / late-short | 762 / 240 / 244 / 765 |
+
+**Main models (step 4, n = 2,011)**
+
+| Model | Clock (M) | Gap (D) |
+|---|---|---|
+| Clock only | 0.00470 [0.00094, 0.00845] | |
+| Gap only | | −0.00332 [−0.00736, 0.00072] |
+| Both together | 0.00504 [−0.00021, 0.01029] | 0.00053 [−0.00511, 0.00617] |
+
+**Final analyses (step 6)**
+
+| Result | Script | Expected |
+|---|---|---|
+| Later meal, same bedtime (`core_2011`, `later_meal_same_sleep`) | `fc.py` | 0.0045 [0.0003, 0.0088] |
+| Same 1,339 people, core, both together: clock | `fa.py` A2 | 0.00253 [−0.00378, 0.00884] |
+| Same 1,339 people, + lifestyle, both together: clock | `fa.py` A2 | 0.00036 [−0.00638, 0.00711] |
+| Reliability of the person mean, clock / gap | `fa.py` A5 | 0.54 / 0.47 |
+| Corrected clock only (bootstrap 95% CI) | `fa.py` A5 | 0.00915 [0.00252, 0.01737] |
+| Corrected both together: clock / gap | `fa.py` A5 | 0.00808 / −0.00218 |
+
+If your numbers differ, first check that you used the baseline visit only, the same HPP data release, and empty output folders.
 
 ## About the code
 
