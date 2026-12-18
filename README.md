@@ -1,124 +1,162 @@
 # Meal timing and liver fat in the Human Phenotype Project
 
-Code for our CBIO7102 project: *Meal timing and liver fat, a defining feature of MASLD: comparing clock time and meal-to-sleep interval.*
+Code for our CBIO7102 project: **Meal timing and liver fat, a defining feature of MASLD: comparing clock time and meal-to-sleep interval.**
 
-Authors: Adinath Madhavrao Dukre and Mohiraa Shafreen
+Adinath Madhavrao Dukre and Mohiraa Shafreen
 
-**Question.** In the Human Phenotype Project (HPP), is liver fat (ultrasound liver attenuation) linked more to the clock time of the last meal (M) or to the gap between that meal and sleep onset (D = S − M), after adjusting for energy intake and diet?
+## The question
 
-**Short answer.** The two measures overlap a lot. Clock time on its own shows a small positive link with liver attenuation. In the joint model, eating 1 hour later with the same bedtime is linked to +0.0045 higher attenuation (95% CI 0.0003 to 0.0088). The estimate gets smaller with stricter adjustment (mainly chronotype), and it is probably underestimated because each person only has 2 to 3 nights of data.
+In the Human Phenotype Project (HPP), is liver fat (ultrasound liver attenuation) linked more to the **clock time of the last meal (M)** or to the **gap between that meal and sleep onset (D = S − M)**, independent of energy intake and diet?
 
-## Important: data are not included
+![Causal diagram](docs/figures/causal_diagram.png)
 
-This repository holds **code only**. HPP data can only be accessed inside the HPP research environment under the HPP data-access agreement, so no participant data, intermediate files or result tables are stored here. All scripts expect to run on the HPP research VM, where the datasets are mounted at:
+*Our causal diagram. Solid arrows are assumed causes. Body fat and sleep hours may lie on the path, so they are used as sensitivity checks, not main adjustments.*
 
-```
-/home/ec2-user/studies/hpp_datasets/
-```
+## Main findings
 
-and they write their outputs to:
+- Clock time and gap overlap a lot: most people who eat late also have a short gap.
+- Clock time on its own has a small positive link with liver attenuation. With both in the model, neither interval excludes zero.
+- **Eating 1 hour later with the same bedtime: +0.0045 per hour (95% CI 0.0003 to 0.0088).**
+- The estimate shrinks with stricter adjustment, mainly because of chronotype.
+- With only 2 to 3 nights per person, usual timing is measured imprecisely. Correcting for this roughly doubles the clock estimate (about 0.009), so the observed link is probably underestimated.
 
-```
-/home/ec2-user/studies/meal-timing-liver-fat/audit_20260918/        (pipeline)
-/home/ec2-user/studies/meal-timing-liver-fat/final_analyses_20261128/ (final analyses, current folder)
-```
+These are links between people, not proof that eating late causes liver fat.
 
-If your folders are different, change the `root`, `out` and `A` paths at the top of each script.
+## Data access (please read)
 
-The `.gitignore` blocks `.parquet`, `.csv`, `.json`, `.txt` and image files so that outputs are never committed by mistake.
+This repository contains **code only**. The HPP data can only be used inside the HPP research environment under the HPP data-access agreement. No participant data, intermediate files or result tables are stored here, and `.gitignore` blocks data and output file types so they cannot be committed by mistake. The figures in `docs/figures/` show aggregate results only.
 
-## Requirements
-
-Python 3 with `numpy`, `pandas`, `pyarrow` and `scipy` (see `requirements.txt`). We ran everything in the HPP VM conda environment. `statsmodels` is not needed: regression is ordinary least squares written in numpy, with HC3 robust standard errors and normal-based 95% confidence intervals (see `ols()` in `pipeline/12_primary_models.py`).
-
-## Repository layout
+## Repository structure
 
 ```
-pipeline/          building the analysis cohort and the main models (run Sep 2026)
-final_analyses/    checks added for the final presentation (run Nov 2026)
+meal-timing-liver-fat/
+├── README.md                  this guide
+├── requirements.txt           Python packages
+├── pipeline/                  cohort building and main models (Sep 2026)
+│   ├── 02_raw_overlap.py            exploration
+│   ├── 03_onset_inspection.py       exploration
+│   ├── 04_resolve_events.py         REQUIRED 1: locate sleep event files
+│   ├── 05_validate_onset.py         check
+│   ├── 06_validate_all_nights.py    REQUIRED 2: sleep onset (S) for every night
+│   ├── 07_covariate_time_audit.py   exploration
+│   ├── 08_construct_cohort.py       REQUIRED 3: build cohort, M and D
+│   ├── 09_feasibility_diagnostics.py check
+│   ├── 10_refine_nutrition_cohort.py check
+│   ├── 11_covariate_coding.py       check
+│   └── 12_primary_models.py         REQUIRED 4: main models + sensitivity models
+├── final_analyses/            extra analyses for the final presentation (Nov 2026)
+│   ├── s0.py                        run first: shares the cohort/model code with fa, fb, fc
+│   ├── fa.py                        headline rerun, fuller adjustment, discordant groups, missing data, 2-3 night correction
+│   ├── fb.py                        which lifestyle factor moves the clock estimate; missing alcohol
+│   └── fc.py                        "later meal, same bedtime" contrast; cohort description
+├── tools/
+│   └── verify_checksums.py    proves each script is the exact code run on the VM
+└── docs/figures/              figures from the final presentation (aggregate only)
 ```
 
-### pipeline/
+Every script starts with a short header that says what it does, what it reads, what it writes, and how to run it.
 
-| Script | What it does | Needed to reproduce the results? |
-|---|---|---|
-| `02_raw_overlap.py` | Counts people present in the diet, sleep and liver datasets | No (exploration) |
-| `03_onset_inspection.py` | Looks at the sleep-onset fields of the sleep device | No (exploration) |
-| `04_resolve_events.py` | Finds where the per-night sleep event files are stored, writes `event_resolver.json` | **Yes** |
-| `05_validate_onset.py` | Compares event-based sleep onset with the summary onset | No (check) |
-| `06_validate_all_nights.py` | Builds a validated sleep onset for every night, writes `sleep_onset_validation.parquet` | **Yes** |
-| `07_covariate_time_audit.py` | Lists covariate fields and checks diet timestamps | No (exploration) |
-| `08_construct_cohort.py` | Builds the night-level and person-level cohort: last meal time (M), meal-to-sleep gap (D), liver attenuation, covariates | **Yes** |
-| `09_feasibility_diagnostics.py` | Descriptive checks of the cohort | No (check) |
-| `10_refine_nutrition_cohort.py` | Checks nutrient completeness | No (check) |
-| `11_covariate_coding.py` | Prints how questionnaire answers are coded | No (check) |
-| `12_primary_models.py` | Main models (clock only, gap only, joint) plus the planned sensitivity models | **Yes** |
+## How the pipeline works
 
-### final_analyses/
+```mermaid
+flowchart LR
+    A[HPP datasets<br/>sleep, diet, liver,<br/>covariates] --> B[04 locate sleep<br/>event files]
+    B --> C[06 sleep onset S<br/>for every night]
+    C --> D[08 cohort:<br/>M, D, liver fat,<br/>covariates]
+    D --> E[12 main models<br/>clock / gap / joint]
+    E --> F[s0 share code]
+    F --> G[fa  robustness,<br/>2-3 night correction]
+    F --> H[fb  lifestyle checks]
+    F --> I[fc  later-meal contrast,<br/>cohort table]
+```
 
-| Script | What it does |
+1. **Sleep onset (S).** `04` finds the per-night WatchPAT event files. `06` takes the first sleep event of each night as sleep onset and keeps it only if it agrees with the summary onset within 30 seconds and the night has no device warnings.
+2. **Cohort, M and D.** `08` keeps baseline nights with 2 to 14 hours of sleep, a liver scan within 0 to 14 days (median of at least 2 attenuation readings), and a usable 24-hour food log before sleep (500 to 5,000 kcal, at least 8 hours of logging, at least 3 eating occasions, no eating during recorded sleep). Food items within 30 minutes are grouped into one eating occasion. **M** is the clock time of the last occasion with at least 50 kcal, and **D = S − M** in hours. This gives 8,919 nights in 4,136 people.
+3. **Main models.** `12` keeps nights with complete, plausible nutrients and averages them per person, because each person has one liver scan but several nights. People with at least 2 nights: 2,471. With complete core covariates: **2,011**. It then fits three linear regressions of liver attenuation: clock only, gap only, and both together. Core adjustment: age (linear and squared), sex, energy, fat %, protein %, alcohol frequency. Confidence intervals use HC3 robust standard errors. The planned sensitivity models run in the same script.
+4. **Final analyses.** `s0` copies the cohort and model code of `12` so that `fa`, `fb` and `fc` use exactly the same sample and methods, then adds the checks shown in the final presentation.
+
+## Setup
+
+Run everything **inside the HPP research VM**.
+
+- Python 3 with `numpy`, `pandas`, `pyarrow`, `scipy` (`pip install -r requirements.txt`). We used the VM's conda environment.
+- `statsmodels` is not needed. Regression is ordinary least squares in numpy with HC3 standard errors (`ols()` in `pipeline/12_primary_models.py`).
+- The scripts use these fixed paths. Change `root`, `out` (and `A` in `s0.py`) at the top of each script if yours differ:
+
+| Path | Used for |
 |---|---|
-| `s0.py` | Makes `12_rerun.py` and `common_head.py` from `pipeline/12_primary_models.py`, so the final analyses reuse exactly the same cohort and model code |
-| `fa.py` | A1 rerun of the headline models; A2 same-sample comparison with fuller (DAG-based) adjustment; A3 discordant groups; A4 kept vs dropped people; A5 correction for having only 2 to 3 nights per person |
-| `fb.py` | Which lifestyle covariate moves the clock estimate (chronotype), and missing-alcohol checks |
-| `fc.py` | "Later meal, same bedtime" contrast and the cohort description |
+| `/home/ec2-user/studies/hpp_datasets/` | HPP input data |
+| `/home/ec2-user/studies/meal-timing-liver-fat/audit_20260918/` | pipeline outputs |
+| `/home/ec2-user/studies/meal-timing-liver-fat/final_analyses_20261128/` | final-analysis outputs |
 
-## How to reproduce the results
-
-Run inside the HPP research VM.
+## How to run
 
 ```bash
-# 1. Build the cohort and run the main models
-cd pipeline
-python 04_resolve_events.py
-python 06_validate_all_nights.py
-python 08_construct_cohort.py
-python 12_primary_models.py
+git clone https://github.com/adinathdukre/meal-timing-liver-fat.git
+cd meal-timing-liver-fat
 
-# 2. Final-presentation analyses (run from the output folder)
-mkdir -p /home/ec2-user/studies/meal-timing-liver-fat/final_analyses_20261128
-cd /home/ec2-user/studies/meal-timing-liver-fat/final_analyses_20261128
-cp /path/to/this/repo/final_analyses/*.py .
-python s0.py      # creates 12_rerun.py and common_head.py
-python fa.py      # writes final_estimates.csv and final_results.json
-python fb.py      # writes followup_estimates.csv
-python fc.py      # writes contrast_estimates.csv and cohort_description.csv
+# Step 1-4: cohort and main models (required scripts only)
+cd pipeline
+python 04_resolve_events.py        # -> event_resolver.json
+python 06_validate_all_nights.py   # -> sleep_onset_validation.parquet
+python 08_construct_cohort.py      # -> paired_nights.parquet, participant_cohort_all_nights.parquet, cohort_flow.json
+python 12_primary_models.py        # -> model_results.json
+cd ..
+
+# Step 5: final-presentation analyses, run from their output folder
+OUT=/home/ec2-user/studies/meal-timing-liver-fat/final_analyses_20261128
+mkdir -p $OUT && cp final_analyses/*.py $OUT && cd $OUT
+python s0.py   # -> 12_rerun.py, common_head.py
+python fa.py   # -> final_estimates.csv, final_results.json
+python fb.py   # -> followup_estimates.csv
+python fc.py   # -> contrast_estimates.csv, cohort_description.csv
 ```
 
-Some pipeline scripts refuse to overwrite earlier outputs, so use a clean output folder for a fresh run.
+The optional scripts (02, 03, 05, 07, 09, 10, 11) are exploration and checks. They are not needed for the results. Some scripts refuse to overwrite earlier outputs, so use a clean output folder for a fresh run.
 
-## Where each reported number comes from
+## Which script gives which result
 
-| Result in the final presentation | Value | Script and output |
-|---|---|---|
-| Nights with matched meal and sleep records | 8,919 nights in 4,136 people | `08_construct_cohort.py` → `cohort_flow.json` (`paired_nights`, `paired_people`) |
-| People with at least two qualifying nights | 2,471 | `12_primary_models.py` → `model_results.json` (`nutrition_2night_people`: at least 2 nights that also pass the nutrient checks); also printed as "eligible" by `fa.py` A4 |
-| Analysis set with complete covariates | 2,011 | `12_primary_models.py` → `model_results.json` (`core_complete_people`) |
-| Clock only, gap only and joint models (slide 4) | per 1 hour, n = 2,011 | `12_primary_models.py` → `model_results.json` (models `clock_only`, `gap_only`, `joint`); rerun as A1 in `fa.py` |
-| Later meal, same bedtime | +0.0045 (0.0003 to 0.0088) | `fc.py` → `contrast_estimates.csv` (`core_2011`, `later_meal_same_sleep`) |
-| Fuller adjustment in the same 1,339 people; estimate shrinks mainly due to chronotype | n = 1,339 | `fa.py` A2 → `final_estimates.csv`; `fb.py` B1 → `followup_estimates.csv` |
-| Correction for only 2 to 3 nights; clock estimate about 2× bigger | 0.009 | `fa.py` A5 → `final_estimates.csv` (`A5_me_corrected`) and `final_results.json` |
+| Result in the final presentation | Value | Script | Output file (on the VM) |
+|---|---|---|---|
+| Nights with matched meal and sleep records | 8,919 nights, 4,136 people | `08_construct_cohort.py` | `cohort_flow.json` (`paired_nights`, `paired_people`) |
+| People with at least 2 qualifying nights | 2,471 | `12_primary_models.py` | `model_results.json` (`nutrition_2night_people`) |
+| Analysis set | 2,011 | `12_primary_models.py` | `model_results.json` (`core_complete_people`) |
+| Clock only, gap only, both together (Figure 1) | per hour | `12_primary_models.py`, rerun in `fa.py` (A1) | `model_results.json`, `final_estimates.csv` |
+| How often clock and gap disagree (Figure 2) | 484 discordant people | `fa.py` (A3) | `final_estimates.csv`, `final_results.json` |
+| Later meal, same bedtime | +0.0045 (0.0003 to 0.0088) | `fc.py` | `contrast_estimates.csv` (`core_2011`, `later_meal_same_sleep`) |
+| Fuller adjustment in the same 1,339 people (Figure 3) | estimate shrinks, mainly chronotype | `fa.py` (A2), `fb.py` (B1) | `final_estimates.csv`, `followup_estimates.csv` |
+| Correction for only 2 to 3 nights (Figure 4) | clock about 0.009 | `fa.py` (A5) | `final_estimates.csv` (`A5_me_corrected`) |
+| Kept vs dropped people (missing data) | 460 dropped, all for missing alcohol | `fa.py` (A4), `fb.py` (B2) | `final_estimates.csv`, `followup_estimates.csv` |
+| Cohort description table | n = 2,011 | `fc.py` | `cohort_description.csv` |
 
-Models are linear regressions with one row per person (each person's nights are averaged). Core adjustment: age (linear and squared), sex, energy intake, fat and protein energy percent, and alcohol frequency.
+## Figures
 
-## Note on how this code was copied
+The figures below are from our final presentation and show aggregate results only. They were drawn from the output files listed above. The plotting code was written separately for the slides and is not part of this repository.
 
-The HPP environment does not allow copying files out. These scripts were copied by hand from the research VM, and every file was checked against the MD5 checksum of the original on the VM, so they are byte-for-byte identical to the code that produced the results.
+**Figure 1. Main result: clock time and gap, each alone and together (n = 2,011).**
 
-| File | MD5 |
-|---|---|
-| `pipeline/02_raw_overlap.py` | `7b45a406c2d6c6fdebec8f1e22764d22` |
-| `pipeline/03_onset_inspection.py` | `4f675160d1886c60f98061b132f9a50c` |
-| `pipeline/04_resolve_events.py` | `d688588adce073b073ce94452e76727f` |
-| `pipeline/05_validate_onset.py` | `66af7a4a1400dcfc9925fe9a8cf1a197` |
-| `pipeline/06_validate_all_nights.py` | `598d7276d1663e09a70dd4dc0a66eb7c` |
-| `pipeline/07_covariate_time_audit.py` | `4739e39f2d607a7069ce2b39f0a99212` |
-| `pipeline/08_construct_cohort.py` | `57f1186a5234db12aa7dd7bd3c93dad8` |
-| `pipeline/09_feasibility_diagnostics.py` | `18a691292ce908057cf47274f7d200d4` |
-| `pipeline/10_refine_nutrition_cohort.py` | `44850a6ea9a02beefe451f61ca37a202` |
-| `pipeline/11_covariate_coding.py` | `5634f92b995507a848e0ba79c788ba63` |
-| `pipeline/12_primary_models.py` | `88d92c86d80f3692301b9690441ce0fc` |
-| `final_analyses/fa.py` | `ddb843e36888d08fc3bc2c40846f3b60` |
-| `final_analyses/fb.py` | `cd464a332dde05712d2011b7f2e91aee` |
-| `final_analyses/fc.py` | `37a6ae4a31f3f40194425cceacb0d73c` |
-| `final_analyses/s0.py` | `999838a73435174090448aa114956389` |
+![Main result](docs/figures/main_result_forest.png)
+
+**Figure 2. Clock time and gap overlap.** People split at the median of each. Most early eaters have a long gap and most late eaters a short gap; 484 people are in the two disagreeing groups.
+
+![Clock and gap overlap](docs/figures/clock_gap_overlap.png)
+
+**Figure 3. Robustness: the joint model in the same 1,339 people with fuller adjustment.**
+
+![Robustness](docs/figures/robustness_forest.png)
+
+**Figure 4. Correction for having only 2 to 3 nights per person.**
+
+![Few-nights correction](docs/figures/few_nights_correction.png)
+
+## About the code
+
+These are research scripts written to run once on the HPP VM, so they are compact (several statements per line, short names). We kept them exactly as they were run, so that the code here is the code that produced the reported numbers. For GitHub we only added the comment header at the top of each script. Nothing else changed.
+
+Because HPP does not allow copying files out of the VM, the scripts were copied by hand and checked against the MD5 checksum of each original file on the VM. To confirm this yourself:
+
+```bash
+python tools/verify_checksums.py
+```
+
+It removes the added header from each script and checks that the rest matches the original checksum.

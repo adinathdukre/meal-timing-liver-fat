@@ -1,3 +1,13 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : final_analyses/fb.py
+# Role   : Final analyses
+# What   : B1: which lifestyle covariate moves the clock estimate in the 1,339 sample (chronotype). B2:
+#          include people with missing alcohol as their own category.
+# Input  : common_head.py
+# Output : followup_estimates.csv
+# Run    : python fb.py   (from the final_analyses output folder)
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 # Follow-up checks (2026-11-28): which lifestyle covariate moves the clock estimate; missing-alcohol inclusion.
 exec(open('common_head.py').read())
 Z = 1.959964

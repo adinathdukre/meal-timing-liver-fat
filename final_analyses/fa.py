@@ -1,3 +1,15 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : final_analyses/fa.py
+# Role   : Final analyses
+# What   : A1: rerun headline models (n=2,011). A2: same 1,339 people with fuller DAG-based adjustment
+#          (+lifestyle, BMI, VAT, sleep hours). A3: early/late clock x short/long gap groups, incl. the
+#          484 discordant people. A4: kept vs dropped people (missing data). A5: correction for having
+#          only 2-3 nights per person (reliability / regression calibration, 300 bootstrap reps).
+# Input  : common_head.py (from s0.py)
+# Output : final_estimates.csv, final_results.json (aggregates only)
+# Run    : python fa.py   (from the final_analyses output folder)
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 # Final-presentation analyses (2026-11-28). Reuses the frozen cohort/model code of
 # audit_20260918/12_primary_models.py (loaded via common_head.py); writes only aggregates here.
 import json, sys

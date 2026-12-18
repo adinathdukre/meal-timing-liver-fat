@@ -1,3 +1,14 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : pipeline/02_raw_overlap.py
+# Role   : Exploration (optional)
+# What   : Count how many people and visits appear in all three source datasets: diet logging, sleep
+#          (WatchPAT) and liver ultrasound. Membership only, no quality checks.
+# Input  : hpp_datasets/{diet_logging,sleep,liver_ultrasound}/*.parquet; schema.json from an earlier
+#          schema dump (not included)
+# Output : raw_overlap.json (refuses to overwrite)
+# Run    : cd pipeline && python 02_raw_overlap.py
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 from pathlib import Path
 import json,pyarrow.parquet as pq
 root=Path('/home/ec2-user/studies/hpp_datasets')

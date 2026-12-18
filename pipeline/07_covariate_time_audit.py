@@ -1,3 +1,13 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : pipeline/07_covariate_time_audit.py
+# Role   : Exploration (optional)
+# What   : List the covariate fields available (age, sex, BMI, VAT, chronotype, smoking, alcohol,
+#          activity, shift work) and check the diet timestamps and energy values.
+# Input  : hpp_datasets/* covariate tables, diet_logging_events.parquet
+# Output : covariate_schema.json, printed checks
+# Run    : cd pipeline && python 07_covariate_time_audit.py
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 from pathlib import Path
 import json,pandas as pd,pyarrow.parquet as pq
 root=Path('/home/ec2-user/studies/hpp_datasets');out=Path('/home/ec2-user/studies/meal-timing-liver-fat/audit_20260918')

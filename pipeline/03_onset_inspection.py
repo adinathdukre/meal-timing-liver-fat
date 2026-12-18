@@ -1,3 +1,13 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : pipeline/03_onset_inspection.py
+# Role   : Exploration (optional)
+# What   : Inspect the sleep table: how often start time, sleep latency and the per-night event files are
+#          present, and what the event files look like.
+# Input  : hpp_datasets/sleep/sleep.parquet
+# Output : event_schema.json, printed summaries
+# Run    : cd pipeline && python 03_onset_inspection.py
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 from pathlib import Path
 import json,os
 import pandas as pd

@@ -1,3 +1,13 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : pipeline/11_covariate_coding.py
+# Role   : Check (optional)
+# What   : Print the HPP data-dictionary rows for the questionnaire covariates, to see how answers are
+#          coded.
+# Input  : HPP metadata .csv files
+# Output : printed only
+# Run    : cd pipeline && python 11_covariate_coding.py
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 from pathlib import Path
 import pandas as pd
 root=Path('/home/ec2-user/studies/hpp_datasets')

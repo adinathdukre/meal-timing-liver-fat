@@ -1,3 +1,13 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : pipeline/06_validate_all_nights.py
+# Role   : REQUIRED step 2 of 4
+# What   : For every night, take the first sleep event as sleep onset (S), check it against the summary
+#          onset (within 30 s), check device warnings, and save one validated row per night.
+# Input  : sleep.parquet, sleep event files, event_resolver.json
+# Output : sleep_onset_validation.parquet (night level), onset_validation_summary.json
+# Run    : cd pipeline && python 06_validate_all_nights.py
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 from pathlib import Path
 import json,pandas as pd,numpy as np,pyarrow.parquet as pq
 root=Path('/home/ec2-user/studies/hpp_datasets');out=Path('/home/ec2-user/studies/meal-timing-liver-fat/audit_20260918')

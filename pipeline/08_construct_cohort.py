@@ -1,3 +1,18 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : pipeline/08_construct_cohort.py
+# Role   : REQUIRED step 3 of 4
+# What   : Build the analysis cohort. Keeps baseline nights with a verified onset and 2-14 h sleep, a
+#          liver scan (median of >=2 attenuation readings) within 0-14 days, and a usable 24 h food log
+#          before sleep. Groups food items into eating occasions (30 min), defines M = clock time of the
+#          last occasion >=50 kcal (also 0/25/100 kcal versions) and D = S - M in hours, then averages
+#          nights per person and adds covariates.
+# Input  : sleep_onset_validation.parquet, liver_ultrasound, diet_logging_events, events, anthropometrics,
+#          body_composition, lifestyle_and_environment, sociodemographics
+# Output : paired_nights.parquet (8,919 nights / 4,136 people), participant_cohort_all_nights.parquet,
+#          primary_cohort.parquet, cohort_flow.json, protocol_before_models.json
+# Run    : cd pipeline && python 08_construct_cohort.py
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 from pathlib import Path
 import json,pandas as pd,numpy as np,pyarrow.parquet as pq
 root=Path('/home/ec2-user/studies/hpp_datasets');out=Path('/home/ec2-user/studies/meal-timing-liver-fat/audit_20260918')

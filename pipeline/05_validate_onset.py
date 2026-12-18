@@ -1,3 +1,13 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : pipeline/05_validate_onset.py
+# Role   : Check (optional)
+# What   : Compare sleep onset taken from the first 'Sleep' event with study start time + sleep latency,
+#          to confirm both give the same onset.
+# Input  : sleep.parquet, event_resolver.json
+# Output : printed comparison only
+# Run    : cd pipeline && python 05_validate_onset.py
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 from pathlib import Path
 import json,pandas as pd,pyarrow.parquet as pq
 root=Path('/home/ec2-user/studies/hpp_datasets');out=Path('/home/ec2-user/studies/meal-timing-liver-fat/audit_20260918')

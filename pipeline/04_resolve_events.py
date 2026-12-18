@@ -1,3 +1,13 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : pipeline/04_resolve_events.py
+# Role   : REQUIRED step 1 of 4
+# What   : Find where the per-night sleep event files (events_time_series) are stored on the HPP mount and
+#          save the path prefix so later scripts can open them.
+# Input  : hpp_datasets/sleep/sleep.parquet and the sleep event files
+# Output : event_resolver.json
+# Run    : cd pipeline && python 04_resolve_events.py
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 from pathlib import Path
 import pandas as pd,pyarrow.parquet as pq,json
 root=Path('/home/ec2-user/studies/hpp_datasets');out=Path('/home/ec2-user/studies/meal-timing-liver-fat/audit_20260918')

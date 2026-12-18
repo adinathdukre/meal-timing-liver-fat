@@ -1,3 +1,12 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : pipeline/10_refine_nutrition_cohort.py
+# Role   : Check (optional)
+# What   : Check nutrient completeness and macronutrient energy ratios at the night level.
+# Input  : paired_nights.parquet, primary_cohort.parquet
+# Output : printed only
+# Run    : cd pipeline && python 10_refine_nutrition_cohort.py
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 from pathlib import Path
 import pandas as pd,numpy as np,json
 out=Path('/home/ec2-user/studies/meal-timing-liver-fat/audit_20260918');root=Path('/home/ec2-user/studies/hpp_datasets');K=['cohort','participant_id','research_stage']

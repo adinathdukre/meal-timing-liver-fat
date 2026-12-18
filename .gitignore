@@ -7,3 +7,5 @@
 *.png
 *.hex
 __pycache__/
+# ...except the aggregate figures used in the README
+!docs/figures/*.png

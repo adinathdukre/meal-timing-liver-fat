@@ -1,3 +1,17 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : pipeline/12_primary_models.py
+# Role   : REQUIRED step 4 of 4 (main results)
+# What   : Main analysis. Keeps nights with complete, plausible nutrients, averages them per person (>=2
+#          nights -> 2,471 people), keeps complete core covariates (2,011 people), and fits OLS of liver
+#          attenuation on M only, D only, and M + D together, with HC3 robust 95% CIs. Core covariates:
+#          age, age^2, sex, energy, fat %, protein %, alcohol frequency. Also runs the planned sensitivity
+#          models (expanded lifestyle, BMI, VAT, sleep hours, AHI<30, 1/3 nights, 25/100 kcal, fiber,
+#          spline).
+# Input  : paired_nights.parquet, participant_cohort_all_nights.parquet
+# Output : model_results.json, model_protocol.json, model_complete_cases.parquet (stay on the VM)
+# Run    : cd pipeline && python 12_primary_models.py
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 from pathlib import Path
 import json,io,numpy as np,pandas as pd
 from scipy import stats

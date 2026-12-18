@@ -1,3 +1,13 @@
+# ===== HEADER (added for GitHub; not in the original VM file. See tools/verify_checksums.py) =====
+# File   : final_analyses/fc.py
+# Role   : Final analyses
+# What   : 'Later meal, same bedtime' contrast from the joint model (beta_M - beta_D, using the full
+#          covariance): +0.0045 (0.0003 to 0.0088). Also the cohort description table (n=2,011).
+# Input  : common_head.py
+# Output : contrast_estimates.csv, cohort_description.csv
+# Run    : python fc.py   (from the final_analyses output folder)
+# Data   : runs only inside the HPP research environment; no data is stored in this repository.
+# ===== END HEADER =====
 # Review follow-ups (2026-11-28): later-meal-same-sleep contrast and cohort description. Aggregates only.
 exec(open('common_head.py').read())
 Z = 1.959964
