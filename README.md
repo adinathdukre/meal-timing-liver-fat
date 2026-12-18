@@ -144,7 +144,7 @@ The optional scripts (02, 03, 05, 07, 09, 10, 11) are exploration and checks. Th
 
 ## Figures
 
-The figures below are from our final presentation and show aggregate results only. They were drawn from the output files listed above. The plotting code was written separately for the slides and is not part of this repository.
+The figures below are from our final presentation and show aggregate results only. In the final report the same plots are Figures 3 (causal diagram, shown above), 4 (overlap), 5 (main result), 6 (robustness) and 7 (correction). They were drawn from the output files listed above. The plotting code was written separately for the slides and is not part of this repository.
 
 **Figure 1. Main result: clock time and gap, each alone and together (n = 2,011).**
 
@@ -216,7 +216,11 @@ Liver attenuation difference per 1 hour, with 95% confidence intervals.
 | Paired nights / people (`paired_nights`, `paired_people`) | 8,919 / 4,136 |
 | People with ≥ 2 nutrient-complete nights (`nutrition_2night_people`) | 2,471 |
 | Analysis set (`core_complete_people`) | 2,011 |
+| Dropped from 2,471 (all for missing alcohol) | 460 |
+| Correlation of clock and gap (`raw_corr`) | −0.72 |
+| Median last-meal time / median gap (`fa.py` A3) | 8:47 pm (20.78 h) / 2.97 h |
 | Median-split groups early-long / early-short / late-long / late-short | 762 / 240 / 244 / 765 |
+| People who break the usual pattern (early-short + late-long) | 484 (24%) |
 
 **Main models (step 4, n = 2,011)**
 
@@ -230,11 +234,12 @@ Liver attenuation difference per 1 hour, with 95% confidence intervals.
 
 | Result | Script | Expected |
 |---|---|---|
-| Later meal, same bedtime (`core_2011`, `later_meal_same_sleep`) | `fc.py` | 0.0045 [0.0003, 0.0088] |
+| Later meal, same bedtime (`core_2011`, `later_meal_same_sleep`) | `fc.py` | 0.0045 [0.0003, 0.0088], p = 0.04 |
 | Same 1,339 people, core, both together: clock | `fa.py` A2 | 0.00253 [−0.00378, 0.00884] |
 | Same 1,339 people, + lifestyle, both together: clock | `fa.py` A2 | 0.00036 [−0.00638, 0.00711] |
+| Single-night repeatability (ICC), clock / gap | `fa.py` A5 | 0.33 / 0.27 |
 | Reliability of the person mean, clock / gap | `fa.py` A5 | 0.54 / 0.47 |
-| Corrected clock only (bootstrap 95% CI) | `fa.py` A5 | 0.00915 [0.00252, 0.01737] |
+| Corrected clock only (95% CI from 300 bootstrap resamples) | `fa.py` A5 | 0.00915 [0.00252, 0.01737] |
 | Corrected both together: clock / gap | `fa.py` A5 | 0.00808 / −0.00218 |
 
 If your numbers differ, first check that you used the baseline visit only, the same HPP data release, and empty output folders.
