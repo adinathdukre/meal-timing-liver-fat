@@ -142,6 +142,48 @@ The optional scripts (02, 03, 05, 07, 09, 10, 11) are exploration and checks. Th
 | Kept vs dropped people (missing data) | 460 dropped, all for missing alcohol | `fa.py` (A4), `fb.py` (B2) | `final_estimates.csv`, `followup_estimates.csv` |
 | Cohort description table | n = 2,011 | `fc.py` | `cohort_description.csv` |
 
+## Reproducing the final report
+
+This section links the final report (*Meal timing and liver fat, a defining feature of MASLD: comparing clock time and meal-to-sleep interval*) to the code above, so each figure and key number in the report can be traced and checked.
+
+### Data access
+
+HPP data are access-controlled and cannot be shared by the authors. To reproduce the results, apply for access through the Human Phenotype Project, then run the scripts inside the HPP research environment as described in **Setup** and **How to run**. Only aggregate results can be exported.
+
+### Report figures and their source
+
+| Report figure | Content | Script | Output file (on the VM) |
+|---|---|---|---|
+| Figure 1 | Liver clock and meal timing (adapted from Perez-Diaz-del-Campo et al., 2022) | none, literature figure | none |
+| Figure 2 | Data sources and analytic sample (8,919 nights, 4,136 people, 2,471, 2,011) | 08_construct_cohort.py, 12_primary_models.py | cohort_flow.json, model_results.json |
+| Figure 3 | Causal diagram for covariate selection | none, drawn before modelling | none |
+| Figure 4 | Median split of clock time and gap (484 discordant) | fa.py (A3) | final_estimates.csv, final_results.json |
+| Figure 5 | Clock only, gap only and joint models (n = 2,011) | 12_primary_models.py, fa.py (A1) | model_results.json, final_estimates.csv |
+| Figure 6 | Joint model across samples and covariate sets (n = 1,339) | fa.py (A2), fb.py (B1) | final_estimates.csv, followup_estimates.csv |
+| Figure 7 | Estimates before and after measurement-error correction | fa.py (A5) | final_estimates.csv (A5_me_corrected) |
+
+### Expected values
+
+A reproduction is successful if it returns these values (estimates are per hour, with 95% CI).
+
+| Quantity | Expected value |
+|---|---|
+| Correlation between M and D | r = −0.72 |
+| Median last-meal time / median gap | 8:47 pm / 2.97 h |
+| Clock only | 0.0047 (0.0009 to 0.0085) |
+| Gap only | −0.0033 (−0.0074 to 0.0007) |
+| Joint model: clock / gap | 0.0050 (−0.0002 to 0.0103) / 0.0005 (−0.0051 to 0.0062) |
+| Later meal, same bedtime | 0.0045 (0.0003 to 0.0088), p = 0.04 |
+| Single-night repeatability (ICC): clock / gap | 0.33 / 0.27 |
+| Clock only after correction for 2 to 3 nights | 0.0092 (0.0025 to 0.0174) |
+
+### Notes
+
+- Bootstrap confidence intervals for the measurement-error correction (fa.py, A5) can differ slightly between runs.
+- Package versions were not recorded, so very small numerical differences are possible with other versions.
+- Participant counts may change slightly if a later HPP data release is used.
+
+
 ## Figures
 
 The figures below are from our final presentation and show aggregate results only. In the final report the same plots are Figures 3 (causal diagram, shown above), 4 (overlap), 5 (main result), 6 (robustness) and 7 (correction). They were drawn from the output files listed above. The plotting code was written separately for the slides and is not part of this repository.
