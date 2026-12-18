@@ -2,6 +2,10 @@
 
 Code for our CBIO7102 project: **Meal timing and liver fat, a defining feature of MASLD: comparing clock time and meal-to-sleep interval.**
 
+![Liver clock: functional vs altered clock](docs/figures/liver_clock_cover.png)
+
+*Cover figure from our presentation. Adapted from Perez-Diaz-del-Campo N, et al. Role of circadian clock on the pathogenesis and lifestyle management in non-alcoholic fatty liver disease. Nutrients. 2022;14(23):5053. [doi:10.3390/nu14235053](https://doi.org/10.3390/nu14235053), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
 ## Authors
 
 | Name | Student ID | GitHub |
