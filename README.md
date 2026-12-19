@@ -181,8 +181,6 @@ A reproduction is successful if it returns these values (estimates are per hour,
 
 ### Notes
 
-- Bootstrap confidence intervals for the measurement-error correction (fa.py, A5) can differ slightly between runs.
-- Package versions were not recorded, so very small numerical differences are possible with other versions.
 - Participant counts may change slightly if a later HPP data release is used.
 
 
