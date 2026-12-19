@@ -144,6 +144,8 @@ The optional scripts (02, 03, 05, 07, 09, 10, 11) are exploration and checks. Th
 
 ## Reproducing the final report
 
+The results are reproducible by any researcher with approved HPP access: this repository provides the code, the run instructions and the expected values.
+
 This section links the final report (*Meal timing and liver fat, a defining feature of MASLD: comparing clock time and meal-to-sleep interval*) to the code above, so each figure and key number in the report can be traced and checked.
 
 ### Data access
